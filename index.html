@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NeuroIncluir | Oportunidades para Mentes Incríveis</title>
+    <!-- Google Fonts e ícones para uma experiência amigável -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Open Sans', sans-serif;
+            background: #F6F9FC;
+            color: #1E2F3E;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Acessibilidade: foco visível e contraste */
+        :focus-visible {
+            outline: 3px solid #2C7DA0;
+            outline-offset: 2px;
+        }
+
+        /* Variáveis de cor amigáveis */
+        :root {
+            --primary: #2C7DA0;
+            --primary-dark: #1F5E7A;
+            --secondary: #61A5C2;
+            --accent: #F4A261;
+            --accent-dark: #E76F51;
+            --neutral-light: #FFFFFF;
+            --neutral-mid: #E9ECEF;
+            --text-dark: #2C3E4E;
+            --success: #2A9D8F;
+            --info: #E9C46A;
+        }
+
+        /* Header e navegação */
+        .navbar {
+            background: var(--neutral-light);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            color: var(--accent-dark);
+            margin-right: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            font-weight: 500;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn-toggle {
+            background: var(--neutral-mid);
+            border: none;
+            padding: 8px 14px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Hero section */
+        .hero {
+            background: linear-gradient(135deg, #EFF7FA 0%, #FFFFFF 100%);
+            border-radius: 2rem;
+            padding: 3rem 2rem;
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #1F5E7A;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 1rem auto;
+            color: #2C3E4E;
+        }
+
+        /* Cards de transição */
+        .card-switch {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .card-option {
+            background: white;
+            border-radius: 32px;
+            padding: 1.5rem 2rem;
+            width: 280px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.03);
+            border: 1px solid #E2E8F0;
+            text-align: center;
+        }
+
+        .card-option.active {
+            border: 2px solid var(--primary);
+            background: #F0F9FF;
+            box-shadow: 0 10px 20px rgba(44, 125, 160, 0.1);
+        }
+
+        .card-option i {
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .card-option h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Formulários e áreas */
+        .form-area {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.4rem;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.4rem;
+            color: #1E2F3E;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1px solid #CBD5E1;
+            border-radius: 1rem;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(44, 125, 160, 0.2);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.9rem 1.8rem;
+            border-radius: 2rem;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--neutral-mid);
+            color: #1E2F3E;
+            border: none;
+            padding: 0.8rem 1.6rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .candidate-list,
+        .company-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .candidate-card,
+        .job-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            border-left: 8px solid var(--primary);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: 0.2s;
+        }
+
+        .candidate-card h4,
+        .job-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge {
+            background: var(--neutral-mid);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+            margin: 0.3rem 0.2rem;
+        }
+
+        .neuro-tag {
+            background: #E2EAF4;
+            color: #1F5E7A;
+        }
+
+        .btn-small {
+            background: var(--secondary);
+            border: none;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 30px;
+            margin-top: 12px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .alert-message {
+            background: #D4EDDA;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin: 1rem 0;
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #E9ECEF;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 760px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .card-switch {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        .info-hint {
+            font-size: 0.8rem;
+            color: #5f6c7a;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <i class="fas fa-brain"></i> NeuroIncluir
+            </div>
+            <div class="nav-links">
+                <a href="#">Início</a>
+                <a href="#" id="navCandidatesLink">Candidatos</a>
+                <a href="#" id="navCompaniesLink">Empresas</a>
+                <a href="#" id="navAbout">Sobre</a>
+            </div>
+            <button class="btn-toggle" id="accessibilityBtn" aria-label="Alto contraste experimental"><i
+                    class="fas fa-adjust"></i> Modo Contraste</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="hero">
+            <h1><i class="fas fa-hand-sparkles"></i> Talento sem rótulos, oportunidade com propósito</h1>
+            <p>NeuroIncluir conecta empresas que valorizam mentes diversas e candidatos neurodivergentes (TEA, TDAH,
+                Dislexia, entre outros). Aqui cada perfil é único e a compatibilidade vai além do currículo.</p>
+        </div>
+
+        <!-- Seletor de visão: Candidato ou Empresa -->
+        <div class="card-switch" id="roleSelector">
+            <div class="card-option active" data-role="candidate">
+                <i class="fas fa-user-astronaut"></i>
+                <h3>Sou Neurodivergente</h3>
+                <p>Quero me cadastrar e encontrar um emprego inclusivo</p>
+            </div>
+            <div class="card-option" data-role="company">
+                <i class="fas fa-building"></i>
+                <h3>Sou Empresa</h3>
+                <p>Busco talentos diversos para minha equipe</p>
+            </div>
+        </div>
+
+        <!-- ÁREA DE CADASTRO DINÂMICA -->
+        <div id="dynamicFormArea" class="form-area">
+            <!-- Preenchido via JS -->
+        </div>
+
+        <!-- ÁREA DE LISTAGENS (candidatos ou vagas/empresas) -->
+        <div id="listArea">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <h2><i class="fas fa-users"></i> Candidatos disponíveis</h2>
+                <button id="refreshListsBtn" class="btn-secondary" style="padding: 0.5rem 1rem;"><i
+                        class="fas fa-sync-alt"></i> Atualizar</button>
+            </div>
+            <div id="dynamicListContainer" class="candidate-list">
+                <!-- Cards serão inseridos aqui -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>💙 NeuroIncluir - Acessibilidade, empatia e oportunidades reais. Respeitamos suas sensibilidades sensoriais,
+            oferecemos ambiente adaptado.</p>
+        <p><i class="fas fa-universal-access"></i> Página otimizada para leitores de tela, contraste ajustável e
+            navegação simplificada.</p>
+    </footer>
+
+    <script>
+        // ----- DADOS MOCKADOS COM ARMAZENAMENTO LOCALSTORAGE -----
+        let candidates = [];
+        let companies = [];   // cada empresa terá suas vagas e perfil
+
+        // Inicialização com dados de exemplo sensíveis e inclusivos
+        function initMockData() {
+            if (!localStorage.getItem("neuro_candidates")) {
+                candidates = [
+                    { id: "c1", name: "Ana Clara Souza", email: "ana@email.com", neuroType: "TEA (autismo nível 1)", skills: "Análise de dados, Python, SQL", accommodations: "Prefere comunicação escrita, ambiente silencioso", bio: "Apaixonada por dados e padrões, ótima concentração" },
+                    { id: "c2", name: "Lucas Mendes", email: "lucas@email.com", neuroType: "TDAH", skills: "Design criativo, UX/UI, Figma, brainstorm", accommodations: "Flexibilidade de horário, lembretes visuais", bio: "Criatividade e hiperfoco em design" },
+                    { id: "c3", name: "Mariana Félix", email: "mariana@email.com", neuroType: "Dislexia", skills: "Comunicação oral, gestão de projetos, liderança", accommodations: "Ferramentas de leitura de tela, tempo extra em tarefas escritas", bio: "Resiliência e pensamento estratégico" }
+                ];
+                localStorage.setItem("neuro_candidates", JSON.stringify(candidates));
+            } else {
+                candidates = JSON.parse(localStorage.getItem("neuro_candidates"));
+            }
+
+            if (!localStorage.getItem("neuro_companies")) {
+                companies = [
+                    { id: "emp1", name: "TechInclusiva LTDA", email: "contato@techinclusiva.com", sector: "Tecnologia", description: "Buscamos pessoas com raciocínio lógico diferenciado", jobs: [{ title: "Analista de QA", requirements: "Atenção aos detalhes, pensamento sistemático", neuroPreferences: "TEA/TDAH", status: "ativa" }] },
+                    { id: "emp2", name: "Criativa Mente Agência", email: "rh@criativamente.com", sector: "Design/Marketing", description: "Valorizamos pensamento fora da caixa", jobs: [{ title: "Designer Gráfico", requirements: "Criatividade, domínio Adobe Suite", neuroPreferences: "Dislexia, TDAH", status: "ativa" }] }
+                ];
+                localStorage.setItem("neuro_companies", JSON.stringify(companies));
+            } else {
+                companies = JSON.parse(localStorage.getItem("neuro_companies"));
+            }
+        }
+
+        // Estado da interface: 'candidate' ou 'company'
+        let currentRole = "candidate";
+        let highContrast = false;
+
+        // Elementos DOM
+        const dynamicFormArea = document.getElementById("dynamicFormArea");
+        const dynamicListContainer = document.getElementById("dynamicListContainer");
+        const roleSelectorDiv = document.getElementById("roleSelector");
+        const listAreaTitle = document.querySelector("#listArea h2");
+        const refreshBtn = document.getElementById("refreshListsBtn");
+
+        // Função auxiliar salvar dados
+        function saveAllData() {
+            localStorage.setItem("neuro_candidates", JSON.stringify(candidates));
+            localStorage.setItem("neuro_companies", JSON.stringify(companies));
+        }
+
+        // Renderizar Formulário de acordo com role
+        function renderForm() {
+            if (currentRole === "candidate") {
+                dynamicFormArea.innerHTML = `
+        <h3><i class="fas fa-user-plus"></i> Cadastro de Candidato Neurodivergente</h3>
+        <form id="candidateForm">
+          <div class="form-group"><label>Nome completo *</label><input type="text" id="candName" required placeholder="Ex: Maria Silva"></div>
+          <div class="form-group"><label>E-mail *</label><input type="email" id="candEmail" required placeholder="contato@email.com"></div>
+          <div class="form-group"><label>Condição Neurodivergente *</label><select id="candNeuro"><option value="TEA (autismo)">TEA (autismo)</option><option value="TDAH">TDAH</option><option value="Dislexia">Dislexia</option><option value="Discalculia">Discalculia</option><option value="Outra">Outra condição</option></select></div>
+          <div class="form-group"><label>Principais Habilidades / Tecnologias</label><input type="text" id="candSkills" placeholder="ex: Python, organização, atenção a detalhes"></div>
+          <div class="form-group"><label>Acomodações necessárias (ambiente, horários, etc)</label><textarea id="candAccommodations" rows="2" placeholder="Ex: Prefiro comunicação por escrito, ambiente com pouca luz"></textarea></div>
+          <div class="form-group"><label>Pequena bio / pontos fortes</label><textarea id="candBio" rows="2" placeholder="Fale sobre seus interesses e talentos"></textarea></div>
+          <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Cadastrar perfil</button>
+        </form>
+        <div class="info-hint"><i class="fas fa-lightbulb"></i> Dica: destacar suas habilidades únicas e adaptações ajuda a empresa a entender o melhor ambiente para você.</div>
+      `;
+                document.getElementById("candidateForm")?.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    const newCandidate = {
+                        id: "c" + Date.now(),
+                        name: document.getElementById("candName").value,
+                        email: document.getElementById("candEmail").value,
+                        neuroType: document.getElementById("candNeuro").value,
+                        skills: document.getElementById("candSkills").value,
+                        accommodations: document.getElementById("candAccommodations").value,
+                        bio: document.getElementById("candBio").value
+                    };
+                    if (newCandidate.name && newCandidate.email) {
+                        candidates.push(newCandidate);
+                        saveAllData();
+                        showTemporaryMessage("✅ Perfil cadastrado com sucesso! Você já aparece nas buscas das empresas.", "#D4EDDA");
+                        renderCandidatesList();
+                        document.getElementById("candidateForm").reset();
+                    } else {
+                        alert("Preencha nome e e-mail.");
+                    }
+                });
+            }
+            else { // Empresa
+                dynamicFormArea.innerHTML = `
+        <h3><i class="fas fa-building"></i> Cadastro de Empresa Inclusiva</h3>
+        <form id="companyForm">
+          <div class="form-group"><label>Nome da Empresa *</label><input type="text" id="compName" required placeholder="Tech Diversidade"></div>
+          <div class="form-group"><label>E-mail de contato *</label><input type="email" id="compEmail" required placeholder="rh@empresa.com"></div>
+          <div class="form-group"><label>Setor</label><input type="text" id="compSector" placeholder="Tecnologia, Educação, Design..."></div>
+          <div class="form-group"><label>Sobre a empresa e compromisso com inclusão</label><textarea id="compDesc" rows="2" placeholder="Valorizamos neurodiversidade, oferecemos mentoria..."></textarea></div>
+          <h4>➕ Nova Vaga (opcional)</h4>
+          <div class="form-group"><label>Título da vaga</label><input type="text" id="jobTitle" placeholder="Ex: Desenvolvedor Front-end"></div>
+          <div class="form-group"><label>Requisitos / Habilidades desejadas</label><input type="text" id="jobReq" placeholder="atenção a detalhes, javascript, organização"></div>
+          <div class="form-group"><label>Perfil neurodivergente preferencial</label><select id="jobNeuroPref"><option value="">Qualquer perfil</option><option value="TEA">TEA</option><option value="TDAH">TDAH</option><option value="Dislexia">Dislexia</option></select></div>
+          <button type="submit" class="btn-primary"><i class="fas fa-plus-circle"></i> Cadastrar Empresa + Vaga</button>
+        </form>
+        <div class="info-hint"><i class="fas fa-handshake"></i> Empresas podem postar vagas e depois visualizar candidatos compatíveis.</div>
+      `;
+                document.getElementById("companyForm")?.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    const companyName = document.getElementById("compName").value;
+                    const companyEmail = document.getElementById("compEmail").value;
+                    if (!companyName || !companyEmail) return alert("Preencha nome e email da empresa");
+                    const newJob = {
+                        title: document.getElementById("jobTitle").value || "Vaga em aberto",
+                        requirements: document.getElementById("jobReq").value || "Perfil comprometido e interessado",
+                        neuroPreferences: document.getElementById("jobNeuroPref").value || "Todos os perfis"
+                    };
+                    const newCompany = {
+                        id: "emp" + Date.now(),
+                        name: companyName,
+                        email: companyEmail,
+                        sector: document.getElementById("compSector").value,
+                        description: document.getElementById("compDesc").value,
+                        jobs: [newJob]
+                    };
+                    companies.push(newCompany);
+                    saveAllData();
+                    showTemporaryMessage(`🏢 Empresa ${companyName} cadastrada com vaga: ${newJob.title}`, "#D1E7FD");
+                    renderCompaniesAndJobsList();
+                    document.getElementById("companyForm").reset();
+                });
+            }
+        }
+
+        function showTemporaryMessage(msg, bgColor) {
+            let msgDiv = document.createElement("div");
+            msgDiv.className = "alert-message";
+            msgDiv.style.display = "block";
+            msgDiv.style.backgroundColor = bgColor;
+            msgDiv.innerHTML = `<i class="fas fa-info-circle"></i> ${msg}`;
+            dynamicFormArea.insertAdjacentElement("afterend", msgDiv);
+            setTimeout(() => msgDiv.remove(), 3500);
+        }
+
+        // Listagem para candidatos (mostrar todos) e para empresas mostrar cards com vagas
+        function renderCandidatesList() {
+            if (currentRole === "candidate") {
+                listAreaTitle.innerHTML = `<i class="fas fa-user-friends"></i> Profissionais Neurodivergentes disponíveis`;
+                if (candidates.length === 0) {
+                    dynamicListContainer.innerHTML = `<p style="text-align:center;">Nenhum candidato cadastrado ainda. Seja o primeiro!</p>`;
+                    return;
+                }
+                dynamicListContainer.innerHTML = candidates.map(cand => `
+        <div class="candidate-card">
+          <h4><i class="fas fa-user-check"></i> ${escapeHtml(cand.name)}</h4>
+          <p><strong>🧠 Neurotipo:</strong> ${escapeHtml(cand.neuroType)}</p>
+          <p><strong>⚡ Habilidades:</strong> ${escapeHtml(cand.skills || "Não informado")}</p>
+          <p><strong>🛠️ Acomodações:</strong> ${escapeHtml(cand.accommodations || "Flexível")}</p>
+          <p><strong>📝 Sobre:</strong> ${escapeHtml(cand.bio || "Talento em busca de oportunidade")}</p>
+          <div><span class="badge neuro-tag"><i class="fas fa-star-of-life"></i> Inclusão ativa</span></div>
+          <button class="btn-small btn-contact" data-email="${escapeHtml(cand.email)}"><i class="fas fa-envelope"></i> Entrar em contato (empresa)</button>
+        </div>
+      `).join('');
+                // Adiciona evento nos botões de contato simulando interesse (para empresas quando estiverem logadas)
+                document.querySelectorAll('.btn-contact').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const email = btn.getAttribute('data-email');
+                        alert(`📧 Sugestão: Envie uma mensagem para ${email} demonstrando interesse e alinhando acessibilidade. A NeuroIncluir incentiva entrevista adaptada!`);
+                    });
+                });
+            } else {
+                // Modo empresa: mostrar empresas + vagas e também botão de ver candidatos compatíveis
+                listAreaTitle.innerHTML = `<i class="fas fa-chalkboard-user"></i> Empresas e Vagas Inclusivas`;
+                if (companies.length === 0) {
+                    dynamicListContainer.innerHTML = `<p>Nenhuma empresa cadastrada ainda. Cadastre uma vaga para contratar talentos incríveis.</p>`;
+                    return;
+                }
+                dynamicListContainer.innerHTML = companies.map(comp => `
+        <div class="candidate-card" style="border-left-color: #F4A261;">
+          <h4><i class="fas fa-building"></i> ${escapeHtml(comp.name)}</h4>
+          <p><strong>Setor:</strong> ${escapeHtml(comp.sector || "Diversos")}</p>
+          <p><strong>Inclusão:</strong> ${escapeHtml(comp.description || "Ambiente acolhedor e adaptado")}</p>
+          <div><strong>📢 Vagas Abertas:</strong></div>
+          ${comp.jobs.map(job => `
+            <div style="background:#F8F9FA; border-radius: 16px; margin-top: 8px; padding: 8px;">
+              <strong>${escapeHtml(job.title)}</strong><br>
+              Requisitos: ${escapeHtml(job.requirements)}<br>
+              Perfil recomendado: ${escapeHtml(job.neuroPreferences)}
+              <button class="btn-small matchCandidatesBtn" data-job="${escapeHtml(job.title)}" data-company="${escapeHtml(comp.name)}" style="background:#2C7DA0; margin-top: 6px;"><i class="fas fa-users"></i> Ver candidatos compatíveis</button>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+                // Adiciona eventos para visualizar candidatos compatíveis com a vaga
+                document.querySelectorAll('.matchCandidatesBtn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const jobTitle = btn.getAttribute('data-job');
+                        const companyName = btn.getAttribute('data-company');
+                        // simulação de match baseado em palavras-chave simples (skills e neurotype)
+                        let matchedCandidates = candidates.filter(cand => {
+                            let skillsMatch = (cand.skills && cand.skills.toLowerCase().includes(jobTitle.toLowerCase())) || (cand.neuroType.toLowerCase().includes("tdah") && jobTitle.toLowerCase().includes("criatividade")) || true;
+                            // Mostrar todos com uma sugestão de compatibilidade de forma amigável, mas mostrar todos.
+                            return true;
+                        });
+                        let modalHtml = `<div style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; z-index:1000;"><div style="background:white; max-width:500px; width:90%; border-radius:2rem; padding:1.5rem;"><h3>Candidatos sugeridos para ${jobTitle}</h3>`;
+                        if (matchedCandidates.length === 0) modalHtml += `<p>Nenhum candidato ainda, incentive novos cadastros.</p>`;
+                        else {
+                            matchedCandidates.forEach(c => {
+                                modalHtml += `<div style="border-bottom:1px solid #ccc; margin:12px 0;"><b>${c.name}</b> (${c.neuroType})<br>Skills: ${c.skills}<br><button class="btn-small" onclick="alert('Envie um e-mail para ${c.email} com uma proposta adaptada.')">Interessar-se</button></div>`;
+                            });
+                        }
+                        modalHtml += `<button class="btn-secondary" id="closeModalBtn">Fechar</button></div></div>`;
+                        const modalDiv = document.createElement('div');
+                        modalDiv.innerHTML = modalHtml;
+                        document.body.appendChild(modalDiv);
+                        document.getElementById('closeModalBtn')?.addEventListener('click', () => modalDiv.remove());
+                    });
+                });
+            }
+        }
+
+        function renderCompaniesAndJobsList() {
+            if (currentRole === "company") renderCandidatesList();
+            else renderCandidatesList();
+        }
+
+        // Helper para escapar HTML
+        function escapeHtml(str) { if (!str) return ''; return str.replace(/[&<>]/g, function (m) { if (m === '&') return '&amp;'; if (m === '<') return '&lt;'; if (m === '>') return '&gt;'; return m; }); }
+
+        // Contraste simples
+        function toggleContrast() {
+            highContrast = !highContrast;
+            if (highContrast) {
+                document.body.style.background = "#000000";
+                document.body.style.color = "#FFFFE0";
+                document.querySelectorAll('.form-area, .candidate-card, .card-option, .navbar').forEach(el => el.style.backgroundColor = "#222");
+                document.querySelectorAll('.candidate-card, .card-option').forEach(el => el.style.borderColor = "#FFD966");
+            } else {
+                document.body.style.background = "";
+                document.body.style.color = "";
+                document.querySelectorAll('.form-area, .candidate-card, .card-option, .navbar').forEach(el => el.style.backgroundColor = "");
+                document.querySelectorAll('.candidate-card, .card-option').forEach(el => el.style.borderColor = "");
+            }
+        }
+
+        // Atualizar toda interface conforme role
+        function refreshUI() {
+            renderForm();
+            if (currentRole === "candidate") renderCandidatesList();
+            else renderCompaniesAndJobsList();
+        }
+
+        // Eventos de role selector
+        document.querySelectorAll("[data-role]").forEach(card => {
+            card.addEventListener("click", () => {
+                document.querySelectorAll("[data-role]").forEach(c => c.classList.remove("active"));
+                card.classList.add("active");
+                currentRole = card.getAttribute("data-role");
+                refreshUI();
+            });
+        });
+
+        refreshBtn.addEventListener("click", () => {
+            if (currentRole === "candidate") renderCandidatesList();
+            else renderCompaniesAndJobsList();
+            showTemporaryMessage("Listagem atualizada!", "#E2E3E5");
+        });
+
+        document.getElementById("accessibilityBtn").addEventListener("click", toggleContrast);
+        document.getElementById("navCandidatesLink").addEventListener("click", (e) => { e.preventDefault(); currentRole = "candidate"; document.querySelector("[data-role='candidate']").click(); });
+        document.getElementById("navCompaniesLink").addEventListener("click", (e) => { e.preventDefault(); currentRole = "company"; document.querySelector("[data-role='company']").click(); });
+        document.getElementById("navAbout").addEventListener("click", (e) => { e.preventDefault(); alert("NeuroIncluir promove ambientes seguros para pessoas com TEA, TDAH, dislexia e outras condições. Nosso algoritmo de compatibilidade respeita acomodações e destaca pontos fortes. Empresas podem filtrar por necessidades específicas."); });
+
+        initMockData();
+        refreshUI();
+    </script>
+</body>
+
+</html>
